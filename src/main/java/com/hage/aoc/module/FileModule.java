@@ -6,7 +6,7 @@ import java.util.List;
 
 public class FileModule {
 
-    public List<String> readFile(File file) {
+    public static List<String> readFile(File file) {
 
         List<String> lines = new ArrayList<>();
 
@@ -28,7 +28,7 @@ public class FileModule {
 
     }
 
-    public List<String> readFile(String path) {
+    public static List<String> readFile(String path) {
         return readFile(new File(path));
     }
 
