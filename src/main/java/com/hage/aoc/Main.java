@@ -6,7 +6,7 @@ import com.hage.aoc.day5.Day5;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
 
-    static void main() {
+    public static void main(String[] args) {
 
         new Day5().day5();
 
