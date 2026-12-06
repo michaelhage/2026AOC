@@ -10,9 +10,12 @@ import java.util.Set;
 public class Day5 {
 
     boolean PART_2_FLAG = false;
+
     final String filepath = getClass().getClassLoader().getResource("day5.txt").getPath();
+
     final int MAX_BUTTON_PRESSES = 3;
     final int MAX_NUMBER_DIGITS = 4;
+
     String[] options;
     Set<Integer> seenNumbers = new HashSet<>();
 
