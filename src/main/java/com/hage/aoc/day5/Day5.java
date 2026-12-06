@@ -21,6 +21,7 @@ public class Day5 {
         String numberStr = String.valueOf(number);
         numberStr = numberStr.concat(option);
 
+//        check for part 2 if there are more than 4 digits
         if(PART_2_FLAG && numberStr.length() > MAX_NUMBER_DIGITS) {
             return number;
         }
@@ -34,6 +35,7 @@ public class Day5 {
 
         int newNumber = number * mul;
 
+//        check for part 2 if there are more than 4 digits
         if(PART_2_FLAG && String.valueOf(newNumber).length() > MAX_NUMBER_DIGITS) {
             return number;
         }
@@ -66,6 +68,7 @@ public class Day5 {
 
         String numberStr = Integer.toOctalString(number);
 
+//        check for part 2 if there are more than 4 digits
         if(PART_2_FLAG && numberStr.length() > MAX_NUMBER_DIGITS) {
             return number;
         }
@@ -91,15 +94,18 @@ public class Day5 {
         int newNumber;
         int count = 0;
 
+//        if the number hasn't been seen yet, add it to the count and set of seen numbers
         if(!seenNumbers.contains(number)) {
             seenNumbers.add(number);
             count = number;
         }
 
+//        if the number of button presses has reached the max amount, then return the current count
         if(buttonPresses == MAX_BUTTON_PRESSES) {
             return count;
         }
 
+//        iterate through all the options
         for( String option : options ) {
 
 //            Multiply
@@ -139,6 +145,7 @@ public class Day5 {
 //                count +=  newNumber;
 //            }
 
+//            add to the count of part 1
             count += pressButtonPart1(newNumber, buttonPresses + 1);
 
         }
@@ -147,8 +154,10 @@ public class Day5 {
         return count;
     }
 
+//    solver for part 1
     public int solvePart1(String input) {
 
+//        set the PART 2 'digit' limit flag false
         PART_2_FLAG = false;
         options = input.replaceAll( "[\\[\\]]", "" ).split(" ");
         seenNumbers = new HashSet<>();
@@ -158,6 +167,7 @@ public class Day5 {
 
     public int pressButtonPart2(int number) {
 
+//        list of numbers to be checked next
         List<Integer> numberList = new ArrayList<>();
         int newNumber;
         int count = 0;
@@ -171,6 +181,7 @@ public class Day5 {
 //            return count;
 //        }
 
+//        iterate through every option
         for( String option : options ) {
 
 //            Multiply
@@ -205,8 +216,12 @@ public class Day5 {
 
             }
 
+//            check if the value has been seen before
             if(!seenNumbers.contains(newNumber)) {
+
+//                if it has not, add it to the set of checked numbers
                 seenNumbers.add(newNumber);
+//                add the seen numbers to the count and the list of the next values to check
                 count += newNumber;
                 numberList.add(newNumber);
             }
@@ -214,6 +229,7 @@ public class Day5 {
 
         }
 
+//        iterate through the list of numbers that will be checked next
         for( int num :  numberList ) {
             count += pressButtonPart2(num);
         }
