@@ -2,9 +2,7 @@ package com.hage.aoc.day6;
 
 import com.hage.aoc.module.FileModule;
 
-import java.sql.Array;
 import java.util.*;
-import java.util.stream.Collectors;
 
 public class Day6 {
 
@@ -12,7 +10,7 @@ public class Day6 {
 
     private List<Integer> getLightNodesWithLeastConnections(LinkedHashMap<Integer, LightNode> lightNodes) {
 
-        int maxConnections = 10000;
+        int minConnections = Integer.MAX_VALUE;
         List<Integer> leastConnectionsList = new ArrayList<>();
 
         for(Map.Entry<Integer, LightNode> entry : lightNodes.entrySet()) {
@@ -20,13 +18,13 @@ public class Day6 {
             int key =  entry.getKey();
             LightNode lightNode = entry.getValue();
 
-            if( lightNode.getConnections().size() < maxConnections ) {
-                maxConnections = lightNode.getConnections().size();
+            if( lightNode.getConnections().size() < minConnections ) {
+                minConnections = lightNode.getConnections().size();
                 leastConnectionsList.clear();
                 leastConnectionsList.add(key);
 
 //                add to the max connection list
-            } else if( lightNode.getConnections().size() == maxConnections ) {
+            } else if( lightNode.getConnections().size() == minConnections ) {
                 leastConnectionsList.add(key);
             }
 
@@ -68,7 +66,7 @@ public class Day6 {
 
     }
 
-    private void solve(List<String> input) {
+    private LinkedHashMap<Integer, LightNode> createLightNodes(List<String> input) {
 
         LinkedHashMap<Integer, LightNode> lightNodes = new LinkedHashMap<>();
 
@@ -101,15 +99,66 @@ public class Day6 {
 
         }
 
+        return lightNodes;
+    }
+
+    private void findDistance(LinkedHashMap<Integer, LightNode> lightNodes) {
+
+        List<Integer> nodeList = getLightNodesWithLeastConnections(lightNodes);
+        List<Integer> newNodeList = new ArrayList<>();
+
+        for(int distance = 0; nodeList.isEmpty(); distance++) {
+
+            for( int nodeID : nodeList ) {
+
+                for( int connectionID : lightNodes.get(nodeID).getConnections() ) {
+
+                    if( lightNodes.get(connectionID).getDistance() < distance ) {}
+
+                }
+
+            }
+
+            nodeList = newNodeList;
+            newNodeList = new ArrayList<>();
+
+        }
+
+    }
+
+    private void solvePart1(List<String> input) {
+
+        LinkedHashMap<Integer, LightNode> lightNodes = createLightNodes(input);
+
         System.out.println("Day 6 Part 1: " + findMiddleNode(lightNodes));
+
+    }
+
+    private void solvePart2(List<String> input) {
+
+        LinkedHashMap<Integer, LightNode> lightNodes = createLightNodes(input);
+
+        List<Integer> cornerNodeIDs = getLightNodesWithLeastConnections(lightNodes);
+
+        cornerNodeIDs.get(0);
+
+        System.out.println("Day 6 Part 2: " + findMiddleNode(lightNodes));
 
     }
 
     public void day6() {
 
+        long startTime = System.currentTimeMillis();
+
         List<String> input = FileModule.readFile(filepath);
 
-        solve(input);
+        solvePart1(input);
+
+//        solvePart2(input);
+
+        long endTime = System.currentTimeMillis();
+
+        System.out.printf("Day 6 - Total Execution Time: %dms\n", (endTime - startTime));
     }
 
 }
