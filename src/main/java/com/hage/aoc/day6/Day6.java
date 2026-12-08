@@ -8,7 +8,9 @@ public class Day6 {
 
     final String filepath = getClass().getClassLoader().getResource("day6.txt").getPath();
 
-    private List<Integer> getLightNodesWithLeastConnections(LinkedHashMap<Integer, LightNode> lightNodes) {
+    LinkedHashMap<Integer, LightNode> lightNodes;
+
+    private List<Integer> getLightNodesWithLeastConnections() {
 
         int minConnections = Integer.MAX_VALUE;
         List<Integer> leastConnectionsList = new ArrayList<>();
@@ -33,9 +35,9 @@ public class Day6 {
         return leastConnectionsList;
     }
 
-    private String findMiddleNode(LinkedHashMap<Integer, LightNode> lightNodes) {
+    private String findMiddleNode() {
 
-        List<Integer> nodeList = getLightNodesWithLeastConnections(lightNodes);
+        List<Integer> nodeList = getLightNodesWithLeastConnections();
         List<Integer> newNodeList = new ArrayList<>();
 
         Set<Integer> seenNumbers = new HashSet<>(nodeList);
@@ -102,18 +104,24 @@ public class Day6 {
         return lightNodes;
     }
 
-    private void findDistance(LinkedHashMap<Integer, LightNode> lightNodes) {
+    private Map<Integer, Integer> findDistance(LightNode originNode) {
 
-        List<Integer> nodeList = getLightNodesWithLeastConnections(lightNodes);
+        Map<Integer, Integer> distanceMatrix = new HashMap<>();
+        distanceMatrix.put(originNode.getNumber(), 0);
+
+        List<Integer> nodeList = new ArrayList<>(List.of(originNode.getNumber()));
         List<Integer> newNodeList = new ArrayList<>();
 
-        for(int distance = 0; nodeList.isEmpty(); distance++) {
+        for(int distance = 1; !nodeList.isEmpty(); distance++) {
 
             for( int nodeID : nodeList ) {
 
                 for( int connectionID : lightNodes.get(nodeID).getConnections() ) {
 
-                    if( lightNodes.get(connectionID).getDistance() < distance ) {}
+                    if( distanceMatrix.getOrDefault(connectionID, Integer.MAX_VALUE) > distance ) {
+                        distanceMatrix.put(connectionID, distance);
+                        newNodeList.add(connectionID);
+                    }
 
                 }
 
@@ -124,25 +132,51 @@ public class Day6 {
 
         }
 
+        return distanceMatrix;
+
     }
 
     private void solvePart1(List<String> input) {
 
-        LinkedHashMap<Integer, LightNode> lightNodes = createLightNodes(input);
+        lightNodes = createLightNodes(input);
 
-        System.out.println("Day 6 Part 1: " + findMiddleNode(lightNodes));
+        System.out.println("Day 6 Part 1: " + findMiddleNode());
 
     }
 
     private void solvePart2(List<String> input) {
 
-        LinkedHashMap<Integer, LightNode> lightNodes = createLightNodes(input);
+        lightNodes = createLightNodes(input);
 
-        List<Integer> cornerNodeIDs = getLightNodesWithLeastConnections(lightNodes);
+        List<Integer> cornerNodeIDs = getLightNodesWithLeastConnections();
 
-        cornerNodeIDs.get(0);
+        Map<Integer, Map<Integer, Integer>> distanceMatrices = new HashMap<>();
 
-        System.out.println("Day 6 Part 2: " + findMiddleNode(lightNodes));
+        for( int cornerID : cornerNodeIDs ) {
+
+            distanceMatrices.put(cornerID, findDistance(lightNodes.get(cornerID)));
+
+        }
+
+//        get diagonal side length, then divide by 2 to get the distance for the side length of the square
+        int sideLength = distanceMatrices.get(cornerNodeIDs.getFirst()).values().stream().mapToInt(Integer::intValue).max().orElse(0) / 2;;
+
+//        for( int a : cornerNodeIDs ) {
+//
+//            for( int b : cornerNodeIDs ) {
+//
+//                if( a != b ) {
+//
+//                    calculateCoordinates()
+//
+//                }
+//
+//            }
+//
+//        }
+
+
+        System.out.println("Day 6 Part 2: " + findMiddleNode());
 
     }
 
@@ -152,9 +186,9 @@ public class Day6 {
 
         List<String> input = FileModule.readFile(filepath);
 
-        solvePart1(input);
+//        solvePart1(input);
 
-//        solvePart2(input);
+        solvePart2(input);
 
         long endTime = System.currentTimeMillis();
 
