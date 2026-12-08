@@ -184,16 +184,14 @@ public class Day7 {
 
             Status status = solver.check();
 
-            System.out.println(status);
-
             if (status == Status.SATISFIABLE) {
                 Model model = solver.getModel();
 
-                System.out.printf(
-                        "X Coordinates (%s,%s)\n",
-                        model.eval( variables.get(BIGX + x), true ),
-                        model.eval( variables.get(BIGX + y), true )
-                );
+//                System.out.printf(
+//                        "X Coordinates (%s,%s)\n",
+//                        model.eval( variables.get(BIGX + x), true ),
+//                        model.eval( variables.get(BIGX + y), true )
+//                );
 
                 int coordX = Integer.parseInt(model.eval( variables.get(BIGX + x), true ).toString());
                 int coordY = Integer.parseInt(model.eval( variables.get(BIGX + y), true ).toString());
