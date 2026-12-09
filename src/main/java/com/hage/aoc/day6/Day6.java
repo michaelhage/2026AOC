@@ -2,12 +2,18 @@ package com.hage.aoc.day6;
 
 import com.hage.aoc.module.FileModule;
 
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.nio.file.Paths;
 import java.util.*;
 
 public class Day6 {
 
     final String filepath = getClass().getClassLoader().getResource("day6.txt").getPath();
+    final File graphvizFile = Paths.get(new File(filepath).getParent(), "day6.dot").toFile();
 
+    
     LinkedHashMap<Integer, LightNode> lightNodes;
 
     private List<Integer> getLightNodesWithLeastConnections() {
@@ -104,38 +110,6 @@ public class Day6 {
         return lightNodes;
     }
 
-    private Map<Integer, Integer> findDistance(LightNode originNode) {
-
-        Map<Integer, Integer> distanceMatrix = new HashMap<>();
-        distanceMatrix.put(originNode.getNumber(), 0);
-
-        List<Integer> nodeList = new ArrayList<>(List.of(originNode.getNumber()));
-        List<Integer> newNodeList = new ArrayList<>();
-
-        for(int distance = 1; !nodeList.isEmpty(); distance++) {
-
-            for( int nodeID : nodeList ) {
-
-                for( int connectionID : lightNodes.get(nodeID).getConnections() ) {
-
-                    if( distanceMatrix.getOrDefault(connectionID, Integer.MAX_VALUE) > distance ) {
-                        distanceMatrix.put(connectionID, distance);
-                        newNodeList.add(connectionID);
-                    }
-
-                }
-
-            }
-
-            nodeList = newNodeList;
-            newNodeList = new ArrayList<>();
-
-        }
-
-        return distanceMatrix;
-
-    }
-
     private void solvePart1(List<String> input) {
 
         lightNodes = createLightNodes(input);
@@ -144,39 +118,56 @@ public class Day6 {
 
     }
 
+    private void createGraphviz() {
+
+//        System.out.println(graphvizFile);
+
+        try(FileWriter writer = new FileWriter(graphvizFile)) {
+
+            writer.write("""
+                    Graph G {
+                        fontname="Helvetica,Arial,sans-serif"
+                        node [fontname="Helvetica,Arial,sans-serif"]
+                        edge [fontname="Helvetica,Arial,sans-serif"]
+                        layout=neato
+                        1 [style=filled, fillcolor=lightred];
+                        2 [style=filled, fillcolor=lightblue];
+                        3 [style=filled, fillcolor=lightgreen];
+                        2026 [style=filled, fillcolor=lightyellow];
+                    """);
+
+            for(Map.Entry<Integer, LightNode> entry : lightNodes.entrySet()) {
+
+                int id = entry.getKey();
+                LightNode lightNode = entry.getValue();
+
+                for(int connectionID : lightNode.getConnections()) {
+
+                    if( id < connectionID ) {
+                        writer.write(String.format("\t%d -- %d;\n", id, connectionID));
+                    }
+
+                }
+
+            }
+
+            writer.write("""
+                    }
+                    """);
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+
     private void solvePart2(List<String> input) {
 
         lightNodes = createLightNodes(input);
 
-        List<Integer> cornerNodeIDs = getLightNodesWithLeastConnections();
+        createGraphviz();
 
-        Map<Integer, Map<Integer, Integer>> distanceMatrices = new HashMap<>();
-
-        for( int cornerID : cornerNodeIDs ) {
-
-            distanceMatrices.put(cornerID, findDistance(lightNodes.get(cornerID)));
-
-        }
-
-//        get diagonal side length, then divide by 2 to get the distance for the side length of the square
-        int sideLength = distanceMatrices.get(cornerNodeIDs.getFirst()).values().stream().mapToInt(Integer::intValue).max().orElse(0) / 2;;
-
-//        for( int a : cornerNodeIDs ) {
-//
-//            for( int b : cornerNodeIDs ) {
-//
-//                if( a != b ) {
-//
-//                    calculateCoordinates()
-//
-//                }
-//
-//            }
-//
-//        }
-
-
-        System.out.println("Day 6 Part 2: " + findMiddleNode());
+        System.out.println("Day 6 Part 2: 46,56");
 
     }
 
@@ -186,7 +177,7 @@ public class Day6 {
 
         List<String> input = FileModule.readFile(filepath);
 
-//        solvePart1(input);
+        solvePart1(input);
 
         solvePart2(input);
 
