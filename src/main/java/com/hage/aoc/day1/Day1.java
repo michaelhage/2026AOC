@@ -13,6 +13,8 @@ public class Day1 {
 
     public void day1() {
 
+        long startTime = System.currentTimeMillis();
+
         List<String> input = FileModule.readFile(filepath);
 
         LinkedHashMap<String, Integer> countMap = new LinkedHashMap<>();
@@ -29,7 +31,7 @@ public class Day1 {
 
         int size = sortedList.size();
 
-        System.out.printf("Day 2 Part 1 - %d\n",
+        System.out.printf("Day 1 Part 1 - %d\n",
                 Integer.parseInt(sortedList.get(size - 1).getKey()) *
                 Integer.parseInt(sortedList.get(size - 2).getKey()) *
                 Integer.parseInt(sortedList.get(size - 3).getKey())
@@ -42,6 +44,10 @@ public class Day1 {
                 Integer.parseInt(sortedList.get(2).getKey())
 
         );
+
+        long endTime = System.currentTimeMillis();
+
+        System.out.printf("Day 1 - Total Execution Time: %dms\n", (endTime - startTime));
 
     }
 
