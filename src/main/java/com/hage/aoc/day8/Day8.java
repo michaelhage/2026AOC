@@ -110,13 +110,13 @@ public class Day8 {
         int start = Integer.parseInt(lines.get(1).split(" ")[2]);
         int length = Integer.parseInt(lines.get(2).split(" ")[2]);
 
-        System.out.println("Day 8 Part 1: " + findPassword(seed, start, length));
+        System.out.println("Day 8 Part 1 - " + findPassword(seed, start, length));
 
-        System.out.println("Day 8 Part 2: " + getPassword(seed, start + modifier, length));
+        System.out.println("Day 8 Part 2 -" + getPassword(seed, start + modifier, length));
 
         long endTime = System.currentTimeMillis();
 
-        System.out.println("Day 8 - Execution time: " + (endTime - startTime) + " ms");
+        System.out.println("Day 8 - Total Execution time: " + (endTime - startTime) + " ms");
 
     }
 

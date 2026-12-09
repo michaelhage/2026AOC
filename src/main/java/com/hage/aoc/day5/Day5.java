@@ -258,11 +258,11 @@ public class Day5 {
 
         int countPart1 = solvePart1(input);
 
-        System.out.printf("Part 1: %d\n", countPart1);
+        System.out.printf("Day 5 Part 1 - %d\n", countPart1);
 
         int countPart2 = solvePart2(input);
 
-        System.out.printf("Part 2: %d\n", countPart2);
+        System.out.printf("Day 5 Part 2 - %d\n", countPart2);
 
         long endTime = System.currentTimeMillis();
 

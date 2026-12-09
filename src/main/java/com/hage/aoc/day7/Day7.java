@@ -351,9 +351,9 @@ public class Day7 {
         Point shovelCoordinates = coordinateMap.get(SHOVEL);
         Point bigXCoordinates = coordinateMap.get(BIGX);
 
-        System.out.printf("Part 1: Shovel coordinates: %d,%d\n", shovelCoordinates.x, shovelCoordinates.y);
+        System.out.printf("Day 7 Part 1 - Shovel coordinates: %d,%d\n", shovelCoordinates.x, shovelCoordinates.y);
 
-        System.out.printf("Part 2: X coordinates: %d,%d\n", bigXCoordinates.x, bigXCoordinates.y);
+        System.out.printf("Day 7 Part 2 - X coordinates: %d,%d\n", bigXCoordinates.x, bigXCoordinates.y);
 
     }
 

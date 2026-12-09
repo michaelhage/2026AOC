@@ -29,14 +29,14 @@ public class Day1 {
 
         int size = sortedList.size();
 
-        System.out.printf("Part 1: %d\n",
+        System.out.printf("Day 2 Part 1 - %d\n",
                 Integer.parseInt(sortedList.get(size - 1).getKey()) *
                 Integer.parseInt(sortedList.get(size - 2).getKey()) *
                 Integer.parseInt(sortedList.get(size - 3).getKey())
 
         );
 
-        System.out.printf("Part 2: %d\n",
+        System.out.printf("Day 1 Part 2 - %d\n",
                 Integer.parseInt(sortedList.get(0).getKey()) *
                 Integer.parseInt(sortedList.get(1).getKey()) *
                 Integer.parseInt(sortedList.get(2).getKey())
