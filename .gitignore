@@ -40,3 +40,4 @@ build/
 
 .idea/
 **/resources/*.txt
+/src/main/resources/day6.dot
