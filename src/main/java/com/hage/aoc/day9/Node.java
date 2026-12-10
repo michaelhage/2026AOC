@@ -11,6 +11,11 @@ public class Node {
     public final int y;
     public Trace trace;
 
+    public boolean immutable;
+    public int pathIndex;
+
+    public Set<Trace> possibleTraceReplacement;
+
     public Node adjacentNodeUp;
     public Node adjacentNodeDown;
     public Node adjacentNodeLeft;
@@ -22,6 +27,15 @@ public class Node {
             Node::checkAdjacentLeftCharacters,
             Node::checkAdjacentRightCharacters
     );
+
+    public Node(int x, int y, Trace trace) {
+        this.x = x;
+        this.y = y;
+        this.trace = trace;
+
+        this.immutable = trace != Trace.DAMAGED;
+        this.pathIndex = -1;
+    }
 
     public Node getAdjacentNode(Board board, int dx, int dy) {
 
@@ -37,18 +51,21 @@ public class Node {
 
     }
 
-    public Node(int x, int y, Trace trace) {
-        this.x = x;
-        this.y = y;
-        this.trace = trace;
-    }
-
     public boolean isDamaged() {
         return this.trace == Trace.DAMAGED;
     }
 
     public long getPrintTime() {
         return (1 + y + x * 1000L) * trace.printTime;
+    }
+
+    public Node getAdjacentNode(Direction direction) {
+        return switch (direction) {
+            case UP -> adjacentNodeUp;
+            case DOWN -> adjacentNodeDown;
+            case LEFT -> adjacentNodeLeft;
+            case RIGHT -> adjacentNodeRight;
+        };
     }
 
     public static void checkAdjacentUpCharacters(Node node, Set<Trace> possibleTraceReplacement) {

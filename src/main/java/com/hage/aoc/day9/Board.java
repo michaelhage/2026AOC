@@ -1,21 +1,20 @@
 package com.hage.aoc.day9;
 
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 public class Board {
 
     public final int width;
     public final int height;
     public List<List<Node>> nodes;
+    private int nonObstructedNodesCount;
 
     public Board(List<String> input) {
         this.width = input.getFirst().length();
         this.height = input.size();
-        this.nodes = createBoard(input);
+        this.nonObstructedNodesCount = 0;
 
+        this.nodes = createBoard(input);
         createNeighbors();
     }
 
@@ -38,6 +37,8 @@ public class Board {
             for (int x = 0; x < width; x++) {
                 char character = line.charAt(x);
                 Trace trace = Trace.getTrace(character);
+
+                nonObstructedNodesCount += trace != Trace.OBSTRUCTION ? 1 : 0;
                 row.add(new Node(x, y, trace));
             }
 
@@ -72,7 +73,8 @@ public class Board {
 
                 if(possibleTraceReplacement.size() == 1) {
                     node.trace = possibleTraceReplacement.iterator().next();
-
+//                    set node to immutable if it is no longer damaged in this step
+                    node.immutable = true;
                     recheckNodes.addAll(node.getAdjacentDamagedNodes());
 
                 }
@@ -96,6 +98,124 @@ public class Board {
 
 
         fixDamagedNodes(recheckNodes);
+    }
+
+
+    private Node checkNextPathNode(LinkedHashSet<Node> path, Node currentNode) {
+
+        Node nextNode1 = currentNode.getAdjacentNode(currentNode.trace.connection1);
+
+        if(!path.contains(nextNode1)) {
+            return nextNode1;
+        }
+
+        Node nextNode2 = currentNode.getAdjacentNode(currentNode.trace.connection2);
+        if(!path.contains(nextNode2)) {
+            return nextNode2;
+        }
+
+        return null;
+
+    }
+
+    private LinkedHashSet<Node> sublistPath(LinkedHashSet<Node> path, int index) {
+
+        LinkedHashSet<Node> sublist = new LinkedHashSet<>();
+        Iterator<Node> iterator = path.iterator();
+
+        for(int i = 0; i < index; i++) {
+
+            sublist.add( iterator.next() );
+
+        }
+
+        return sublist;
+
+    }
+
+    public void fixRemainingBoard() {
+
+        LinkedHashSet<Node> path = new LinkedHashSet<>();
+        LinkedHashSet<Node> fixedNodes = new LinkedHashSet<>();
+        boolean sentBack = false;
+
+        int pathIndex = 0;
+
+//        start at the top left corner of the board and traverse through the board
+        Node currentNode = nodes.getFirst().getFirst();
+
+//        checking if the path has reached the end of the board
+        while( path.size() < nonObstructedNodesCount ) {
+
+            System.out.println(this);
+
+            path.add(currentNode);
+            currentNode.pathIndex = pathIndex++;
+
+            if(currentNode.immutable) {
+
+                Node nextNode = checkNextPathNode(path, currentNode);
+
+                if(nextNode == null) {
+
+                    sentBack = true;
+
+                    currentNode = fixedNodes.removeLast();
+                    path = sublistPath(path, currentNode.pathIndex);
+                    pathIndex = currentNode.pathIndex - 1;
+                    continue;
+
+                }
+
+                currentNode = nextNode;
+
+                continue;
+            }
+
+//            if the current node has been reset, then we do not want to reset the possible traces
+            if(!sentBack) {
+                currentNode.possibleTraceReplacement = currentNode.checkPossibleTraceReplacement();
+//                sentBack = false;
+            }
+
+            if(currentNode.possibleTraceReplacement.isEmpty()) {
+                sentBack = true;
+
+//                set the mutable node back to damaged
+                currentNode.trace = Trace.DAMAGED;
+
+                currentNode = fixedNodes.removeLast();
+                path = sublistPath(path, currentNode.pathIndex);
+                pathIndex = currentNode.pathIndex - 1;
+                continue;
+            }
+
+//            change the trace
+            currentNode.trace = currentNode.possibleTraceReplacement.iterator().next();
+            currentNode.possibleTraceReplacement.remove(currentNode.trace);
+
+            Node nextNode = checkNextPathNode(path, currentNode);
+
+//            send back
+            if(nextNode == null) {
+                sentBack = true;
+
+//                set the mutable node back to damaged
+                currentNode.trace = Trace.DAMAGED;
+
+                currentNode = fixedNodes.removeLast();
+                path = sublistPath(path, currentNode.pathIndex);
+                pathIndex = currentNode.pathIndex - 1;
+                continue;
+            }
+
+//            get possible trace replacements for the current node
+            fixedNodes.add(currentNode);
+            currentNode = nextNode;
+            sentBack = false;
+
+        }
+
     }
 
     public long getPrintTime() {

@@ -6,30 +6,26 @@ import java.util.Set;
 
 public enum Trace {
 
-    OBSTRUCTION('#', '#', 0, 0, 0, 0, 0),
-    DAMAGED('.', '.', 0, 0, 0, 0, 0),
-    VERTICAL('|', '|', 0, 1, 0, -1, 2),
-    HORIZONTAL('-', '-', 1, 0, -1, 0, 3),
-    CORNER_TOPRIGHT('┌', 'F', 0, -1, 1, 0, 5),
-    CORNER_TOPLEFT('┐', '7', 0, -1, -1, 0, 7),
-    CORNER_BOTTOMRIGHT('└', 'L', 0, 1, 1, 0, 11),
-    CORNER_BOTTOMLEFT('┘', 'J', 0, 1, -1, 0, 13);
+    OBSTRUCTION('#', '#', null, null, 0),
+    DAMAGED('.', '.', null, null, 0),
+    VERTICAL('|', '|', Direction.UP, Direction.DOWN, 2),
+    HORIZONTAL('-', '-', Direction.LEFT, Direction.RIGHT, 3),
+    CORNER_TOPRIGHT('┌', 'F', Direction.DOWN, Direction.RIGHT, 5),
+    CORNER_TOPLEFT('┐', '7', Direction.DOWN, Direction.LEFT, 7),
+    CORNER_BOTTOMRIGHT('└', 'L', Direction.UP, Direction.RIGHT, 11),
+    CORNER_BOTTOMLEFT('┘', 'J', Direction.UP, Direction.LEFT, 13);
 
     public final char character;
     public final char originalCharacter;
-    public final int directionX1;
-    public final int directionY1;
-    public final int directionX2;
-    public final int directionY2;
+    public final Direction connection1;
+    public final Direction connection2;
     public final int printTime;
 
-    Trace(char character, char originalCharacter, int directionX1, int directionY1, int directionX2, int directionY2, int printTime) {
+    Trace(char character, char originalCharacter, Direction connection1, Direction connection2, int printTime) {
         this.character = character;
         this.originalCharacter = originalCharacter;
-        this.directionX1 = directionX1;
-        this.directionY1 = directionY1;
-        this.directionX2 = directionX2;
-        this.directionY2 = directionY2;
+        this.connection1 = connection1;
+        this.connection2 = connection2;
         this.printTime = printTime;
     }
 

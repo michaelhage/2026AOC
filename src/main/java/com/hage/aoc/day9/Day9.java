@@ -18,9 +18,13 @@ public class Day9 {
 
         System.out.println(board);
 
+//        Part 1
         board.fixDamagedNodes();
 
         System.out.println(board);
+
+//        Part 2
+        board.fixRemainingBoard();
 
         System.out.printf("Print Time: %d\n", board.getPrintTime());
 
