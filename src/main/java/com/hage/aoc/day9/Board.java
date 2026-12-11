@@ -123,6 +123,8 @@ public class Board {
         LinkedHashSet<Node> sublist = new LinkedHashSet<>();
         Iterator<Node> iterator = path.iterator();
 
+        System.out.printf("Path Size %d, Path Index %d\n", path.size(), index);
+
         for(int i = 0; i < index; i++) {
 
             sublist.add( iterator.next() );
@@ -145,7 +147,8 @@ public class Board {
         Node currentNode = nodes.getFirst().getFirst();
 
 //        checking if the path has reached the end of the board
-        while( path.size() < nonObstructedNodesCount ) {
+        loop:
+        while( path.size() < nonObstructedNodesCount - 1) {
 
             System.out.println(this);
 
@@ -189,32 +192,42 @@ public class Board {
                 pathIndex = currentNode.pathIndex - 1;
                 continue;
             }
+            Iterator<Trace> traceIterator = currentNode.possibleTraceReplacement.iterator();
+
+            while(traceIterator.hasNext()) {
 
 //            change the trace
-            currentNode.trace = currentNode.possibleTraceReplacement.iterator().next();
-            currentNode.possibleTraceReplacement.remove(currentNode.trace);
+                currentNode.trace = traceIterator.next();
+                traceIterator.remove();
 
-            Node nextNode = checkNextPathNode(path, currentNode);
+                Node nextNode = checkNextPathNode(path, currentNode);
 
-//            send back
-            if(nextNode == null) {
-                sentBack = true;
+                if(nextNode == null) {
+                    continue;
+                }
 
-//                set the mutable node back to damaged
-                currentNode.trace = Trace.DAMAGED;
+//                get possible trace replacements for the current node
+                fixedNodes.add(currentNode);
+                currentNode = nextNode;
+                sentBack = false;
 
-                currentNode = fixedNodes.removeLast();
-                path = sublistPath(path, currentNode.pathIndex);
-                pathIndex = currentNode.pathIndex - 1;
-                continue;
+                continue loop;
             }
 
-//            get possible trace replacements for the current node
-            fixedNodes.add(currentNode);
-            currentNode = nextNode;
-            sentBack = false;
+//            send back
+            sentBack = true;
+
+//            set the mutable node back to damaged
+            currentNode.trace = Trace.DAMAGED;
+
+//            set the current node to the last fixed node
+            currentNode = fixedNodes.removeLast();
+            path = sublistPath(path, currentNode.pathIndex);
+            pathIndex = currentNode.pathIndex - 1;
 
         }
+
+        System.out.println("Done");
 
     }
 
